@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+if ! command -v bash >/dev/null 2>&1; then
+  echo "Error: bash is required." >&2
+  exit 1
+fi
+
+tmp="$(mktemp)"
+trap 'rm -f "$tmp"' EXIT
+
+curl -fsSL https://raw.githubusercontent.com/hrxhit/OneClick/main/install.sh -o "$tmp"
+bash "$tmp" "$@"
